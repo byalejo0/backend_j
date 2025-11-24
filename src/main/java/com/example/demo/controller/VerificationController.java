@@ -3,7 +3,8 @@ package com.example.demo.controller;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+//import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Map;
@@ -20,9 +21,11 @@ public class VerificationController {
         this.emailService = emailService;
     }
 
-    @PostMapping("/users")
-    public ResponseEntity<?> verificar(@RequestParam String email) {
+   @PostMapping("/users")
+    public ResponseEntity<?> verificar(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
         String token = UUID.randomUUID().toString().substring(0, 8);
+
         try {
             emailService.enviarCorreo(email, token);
             return ResponseEntity.ok(Map.of("status", "ok", "email", email, "token", token));
@@ -30,4 +33,5 @@ public class VerificationController {
             return ResponseEntity.badRequest().body(Map.of("status", "error", "mensaje", e.getMessage()));
         }
     }
+
 }

@@ -13,7 +13,7 @@ public class CorsConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(@NonNull CorsRegistry registry) {
-                registry.addMapping("/api/**")
+                registry.addMapping("/api/users/**")
                         .allowedOrigins("http://localhost:8000")
                         .allowedMethods("GET", "POST");
             }
